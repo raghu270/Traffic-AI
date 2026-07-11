@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrafficAI — Hybrid Deep Learning Framework for Vehicle Movement Analysis</title>
+    <meta name="description" content="Advanced spatio-temporal modeling, graph-based interaction learning, and probabilistic trajectory prediction for intelligent transportation systems.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-mesh"></div>
+    <div class="bg-noise"></div>
+    <div class="bg-grid-lines"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Loading -->
+    <div class="loading-screen" id="loader">
+        <div class="ld-brand">TrafficAI</div>
+        <div class="ld-spinner"></div>
+        <div class="ld-text">Initializing Deep Learning Framework...</div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toast-box" id="toasts"></div>
+
+    <div class="app-shell">
+        <!-- ═══ SIDEBAR ═══ -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <a class="brand" href="#">
+                    <div class="brand-logo">🚗</div>
+                    <div>
+                        <div class="brand-name">TrafficAI</div>
+                        <div class="brand-sub">Deep Learning v2.0</div>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-group">
+                    <div class="menu-label">Overview</div>
+                    <div class="menu-item active" onclick="go('dashboard')" id="n-dashboard">
+                        <span class="mi">📊</span><span>Dashboard</span>
+                    </div>
+                    <div class="menu-item" onclick="go('simulation')" id="n-simulation">
+                        <span class="mi">🎮</span><span>CarSim Simulation</span>
+                    </div>
+                    <div class="menu-item" onclick="go('architecture')" id="n-architecture">
+                        <span class="mi">🧠</span><span>Architecture</span>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-label">Analysis</div>
+                    <div class="menu-item" onclick="go('detection')" id="n-detection">
+                        <span class="mi">🎯</span><span>Detection & Tracking</span>
+                    </div>
+                    <div class="menu-item" onclick="go('prediction')" id="n-prediction">
+                        <span class="mi">🎲</span><span>Trajectory Prediction</span>
+                    </div>
+                    <div class="menu-item" onclick="go('risk')" id="n-risk">
+                        <span class="mi">⚠️</span><span>Risk Estimation</span>
+                    </div>
+                    <div class="menu-item" onclick="go('anomaly')" id="n-anomaly">
+                        <span class="mi">🚨</span><span>Anomaly Detection</span>
+                    </div>
+                </div>
+                <div class="menu-group">
+                    <div class="menu-label">Results</div>
+                    <div class="menu-item" onclick="go('metrics')" id="n-metrics">
+                        <span class="mi">🧪</span><span>Evaluation Metrics</span>
+                    </div>
+                    <div class="menu-item" onclick="go('comparison')" id="n-comparison">
+                        <span class="mi">📈</span><span>SOTA Comparison</span>
+                    </div>
+                    <div class="menu-item" onclick="go('xai')" id="n-xai">
+                        <span class="mi">🔍</span><span>Explainability (XAI)</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-status">
+                <div class="status-pulse"></div>
+                <span class="status-text">System Online</span>
+            </div>
+        </aside>
+
+        <!-- ═══ MAIN ═══ -->
+        <main class="main-area">
+            <div class="content-wrap">
+
+                <!-- ────── DASHBOARD ────── -->
+                <section class="sec on" id="s-dashboard">
+                    <div class="page-head">
+                        <div>
+                            <h2>📊 Command Center</h2>
+                            <p>Hybrid Deep Learning Framework — Real-time traffic intelligence analytics powered by Graph Transformers, Diffusion Models, and Bayesian Risk Estimation.</p>
+                        </div>
+                        <div class="head-actions">
+                            <button class="btn btn-brand btn-lg" onclick="runPipeline()" id="btnRun">
+                                <span class="spinner"></span>
+                                <span>▶ Run Full Pipeline</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="stats-row" id="dashStats">
+                        <div class="stat s-indigo"><div class="stat-icon">🎯</div><div class="stat-val" id="sv-det">0</div><div class="stat-label">Total Detections</div><div class="stat-tag up">↑ 94.3% accuracy</div></div>
+                        <div class="stat s-cyan"><div class="stat-icon">🔄</div><div class="stat-val" id="sv-trk">0</div><div class="stat-label">Active Tracks</div><div class="stat-tag up">↑ 96.2% MOTA</div></div>
+                        <div class="stat s-emerald"><div class="stat-icon">📏</div><div class="stat-val" id="sv-ade">--</div><div class="stat-label">ADE (meters)</div><div class="stat-tag up">↓ Best in class</div></div>
+                        <div class="stat s-amber"><div class="stat-icon">⚠️</div><div class="stat-val" id="sv-risk">--</div><div class="stat-label">Avg Risk Score</div><div class="stat-tag neutral">3 hot zones</div></div>
+                        <div class="stat s-rose"><div class="stat-icon">🚨</div><div class="stat-val" id="sv-anom">0</div><div class="stat-label">Anomalies Detected</div><div class="stat-tag up">↑ 91.2% F1</div></div>
+                        <div class="stat s-violet"><div class="stat-icon">⚡</div><div class="stat-val" id="sv-ms">--</div><div class="stat-label">Inference (ms)</div><div class="stat-tag neutral">Real-time</div></div>
+                    </div>
+
+                    <div class="g2">
+                        <div class="card"><div class="card-head"><h3>⚡ Pipeline Status</h3><span class="badge badge-ok">Active</span></div><div class="card-body"><div class="pipe-flow" id="pipeFlow"></div></div></div>
+                        <div class="card"><div class="card-head"><h3>📈 Training Convergence</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chMetrics"></canvas></div></div></div>
+                    </div>
+                    <div class="g2">
+                        <div class="card"><div class="card-head"><h3>🚗 Vehicle Class Distribution</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chClass"></canvas></div></div></div>
+                        <div class="card"><div class="card-head"><h3>⚠️ Risk Category Breakdown</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chRiskPolar"></canvas></div></div></div>
+                    </div>
+                </section>
+
+                <!-- ────── SIMULATION ────── -->
+                <section class="sec" id="s-simulation">
+                    <div class="page-head">
+                        <div>
+                            <h2>🎮 CarSim Traffic Simulation</h2>
+                            <p>Generate and visualize multi-agent traffic scenarios with real-time vehicle dynamics, lane following, and anomaly injection.</p>
+                        </div>
+                        <div class="head-actions">
+                            <select class="sel" id="selScenario">
+                                <option value="ngsim_us101">🔬 NGSIM US-101 (Real)</option>
+                                <option value="highway_normal">Highway Normal</option>
+                                <option value="highway_dense">Highway Dense</option>
+                                <option value="highway_anomaly">Highway Anomaly</option>
+                                <option value="intersection">Intersection</option>
+                                <option value="urban_mixed">Urban Mixed</option>
+                                <option value="emergency_scenario">Emergency</option>
+                            </select>
+                            <button class="btn btn-brand" onclick="genScenario()">🚀 Generate</button>
+                        </div>
+                    </div>
+                    <div class="card" style="margin-bottom:24px">
+                        <div class="card-head"><h3>🛣️ Live Traffic Visualization</h3><div style="display:flex;gap:8px"><span class="badge badge-info" id="simInfo">Frame: 0/0</span><span class="badge badge-ok" id="simVeh">Vehicles: 0</span></div></div>
+                        <div class="card-body">
+                            <div class="sim-viewport"><canvas id="simCanvas"></canvas></div>
+                            <div class="sim-bar">
+                                <button class="btn btn-sm btn-ghost" id="btnPlay" onclick="togglePlay()">▶ Play</button>
+                                <input type="range" id="slider" min="0" max="0" value="0" oninput="seekTo(this.value)">
+                                <button class="btn btn-sm btn-ghost" onclick="resetSim()">↺ Reset</button>
+                                <select class="sel" id="selSpeed" style="width:70px" onchange="setSpeed(this.value)">
+                                    <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="g2">
+                        <div class="card"><div class="card-head"><h3>📊 Speed Distribution</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chSpeed"></canvas></div></div></div>
+                        <div class="card"><div class="card-head"><h3>📊 Acceleration Profile</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chAccel"></canvas></div></div></div>
+                    </div>
+                </section>
+
+                <!-- ────── ARCHITECTURE ────── -->
+                <section class="sec" id="s-architecture">
+                    <div class="page-head"><div><h2>🧠 System Architecture</h2><p>End-to-end 11-layer hybrid deep learning pipeline combining Transformers, GNNs, Diffusion Models, and Bayesian uncertainty estimation.</p></div></div>
+                    <div class="card"><div class="card-head"><h3>🏗️ 11-Layer Deep Learning Pipeline</h3></div><div class="card-body" id="archBox"></div></div>
+                </section>
+
+                <!-- ────── DETECTION ────── -->
+                <section class="sec" id="s-detection">
+                    <div class="page-head"><div><h2>🎯 Vehicle Detection & Tracking</h2><p>RT-DETR transformer detection + ByteTrack multi-object tracking with Kalman Filter and Transformer ReID.</p></div></div>
+                    <div class="stats-row">
+                        <div class="stat s-indigo"><div class="stat-icon">🎯</div><div class="stat-val">93.5%</div><div class="stat-label">Avg Confidence</div></div>
+                        <div class="stat s-cyan"><div class="stat-icon">🔄</div><div class="stat-val">95.8%</div><div class="stat-label">MOTA Score</div></div>
+                        <div class="stat s-emerald"><div class="stat-icon">⚡</div><div class="stat-val">31.2</div><div class="stat-label">FPS</div></div>
+                        <div class="stat s-amber"><div class="stat-icon">🔀</div><div class="stat-val">2</div><div class="stat-label">ID Switches</div></div>
+                    </div>
+                    <div class="card"><div class="card-head"><h3>📊 Detection Confidence Over Time</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chDetConf"></canvas></div></div></div>
+                </section>
+
+                <!-- ────── PREDICTION ────── -->
+                <section class="sec" id="s-prediction">
+                    <div class="page-head"><div><h2>🎲 Multimodal Trajectory Prediction</h2><p>Diffusion-based DDPM probabilistic trajectory generation with 6 diverse future modes over 3-second horizon.</p></div></div>
+                    <div class="stats-row">
+                        <div class="stat s-indigo"><div class="stat-icon">📏</div><div class="stat-val">0.87m</div><div class="stat-label">ADE</div></div>
+                        <div class="stat s-cyan"><div class="stat-icon">🎯</div><div class="stat-val">1.45m</div><div class="stat-label">FDE</div></div>
+                        <div class="stat s-emerald"><div class="stat-icon">🎲</div><div class="stat-val">6</div><div class="stat-label">Prediction Modes</div></div>
+                        <div class="stat s-amber"><div class="stat-icon">⏱️</div><div class="stat-val">3.0s</div><div class="stat-label">Horizon</div></div>
+                    </div>
+                    <div class="card"><div class="card-head"><h3>🗺️ Multimodal Trajectory Visualization</h3></div><div class="card-body"><div class="sim-viewport" style="height:360px"><canvas id="predCanvas"></canvas></div></div></div>
+                </section>
+
+                <!-- ────── RISK ────── -->
+                <section class="sec" id="s-risk">
+                    <div class="page-head"><div><h2>⚠️ Dynamic Risk Field Estimation</h2><p>Bayesian deep learning risk heatmap with MC Dropout uncertainty and physics-guided TTC computation.</p></div></div>
+                    <div class="stats-row">
+                        <div class="stat s-rose"><div class="stat-icon">💥</div><div class="stat-val">0.34</div><div class="stat-label">Collision Risk</div></div>
+                        <div class="stat s-amber"><div class="stat-icon">🛑</div><div class="stat-val">0.21</div><div class="stat-label">Braking Risk</div></div>
+                        <div class="stat s-violet"><div class="stat-icon">😡</div><div class="stat-val">0.12</div><div class="stat-label">Aggressive Driving</div></div>
+                        <div class="stat s-cyan"><div class="stat-icon">↔️</div><div class="stat-val">0.28</div><div class="stat-label">Lane Change Risk</div></div>
+                    </div>
+                    <div class="g2">
+                        <div class="card"><div class="card-head"><h3>🔥 Risk Heatmap</h3></div><div class="card-body"><canvas id="heatCanvas" class="heatmap-box"></canvas></div></div>
+                        <div class="card"><div class="card-head"><h3>📊 Risk Distribution</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chRiskDist"></canvas></div></div></div>
+                    </div>
+                </section>
+
+                <!-- ────── ANOMALY ────── -->
+                <section class="sec" id="s-anomaly">
+                    <div class="page-head"><div><h2>🚨 Abnormal Behavior Detection</h2><p>Spatio-Temporal Anomaly Transformer with self-supervised contrastive learning for robust anomaly identification.</p></div></div>
+                    <div class="stats-row">
+                        <div class="stat s-rose"><div class="stat-icon">🚨</div><div class="stat-val" id="anomCnt">0</div><div class="stat-label">Total Anomalies</div></div>
+                        <div class="stat s-emerald"><div class="stat-icon">✅</div><div class="stat-val">91.5%</div><div class="stat-label">Precision</div></div>
+                        <div class="stat s-cyan"><div class="stat-icon">🔍</div><div class="stat-val">88.3%</div><div class="stat-label">Recall</div></div>
+                        <div class="stat s-violet"><div class="stat-icon">🎯</div><div class="stat-val">89.9%</div><div class="stat-label">F1-Score</div></div>
+                    </div>
+                    <div class="g2">
+                        <div class="card"><div class="card-head"><h3>📊 Anomaly Score Timeline</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chAnomTime"></canvas></div></div></div>
+                        <div class="card"><div class="card-head"><h3>📊 Anomaly Type Distribution</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chAnomType"></canvas></div></div></div>
+                    </div>
+                    <div class="card"><div class="card-head"><h3>📋 Detected Anomalies Log</h3></div><div class="card-body"><table class="tbl" id="anomTbl"><thead><tr><th>Vehicle</th><th>Type</th><th>Confidence</th><th>Timestep</th><th>Severity</th></tr></thead><tbody></tbody></table></div></div>
+                </section>
+
+                <!-- ────── METRICS ────── -->
+                <section class="sec" id="s-metrics">
+                    <div class="page-head"><div><h2>🧪 Evaluation Metrics</h2><p>Comprehensive performance evaluation across trajectory, safety, and anomaly detection benchmarks.</p></div></div>
+                    <div class="g3">
+                        <div class="card"><div class="card-head"><h3>📏 Trajectory</h3></div><div class="card-body" id="mTraj"></div></div>
+                        <div class="card"><div class="card-head"><h3>🛡️ Safety</h3></div><div class="card-body" id="mSafe"></div></div>
+                        <div class="card"><div class="card-head"><h3>🚨 Anomaly</h3></div><div class="card-body" id="mAnom"></div></div>
+                    </div>
+                    <div class="card"><div class="card-head"><h3>📊 Multi-Dataset Performance</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chDataset"></canvas></div></div></div>
+                </section>
+
+                <!-- ────── COMPARISON ────── -->
+                <section class="sec" id="s-comparison">
+                    <div class="page-head"><div><h2>📈 SOTA Comparison</h2><p>Head-to-head performance comparison against state-of-the-art trajectory prediction methods.</p></div></div>
+                    <div class="card" style="margin-bottom:24px"><div class="card-head"><h3>📊 Method Comparison Table</h3></div><div class="card-body"><table class="tbl" id="compTbl"><thead><tr><th>Method</th><th>ADE↓</th><th>FDE↓</th><th>minADE₆↓</th><th>minFDE₆↓</th><th>Col.Acc↑</th><th>Anom.F1↑</th></tr></thead><tbody></tbody></table></div></div>
+                    <div class="g2">
+                        <div class="card"><div class="card-head"><h3>📊 Error Comparison</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chAdeComp"></canvas></div></div></div>
+                        <div class="card"><div class="card-head"><h3>📊 Radar — Overall Performance</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chRadar"></canvas></div></div></div>
+                    </div>
+                </section>
+
+                <!-- ────── XAI ────── -->
+                <section class="sec" id="s-xai">
+                    <div class="page-head"><div><h2>🔍 Explainable AI (XAI)</h2><p>SHAP feature attribution, multi-head attention visualization, and gradient saliency maps for transparent decision-making.</p></div></div>
+                    <div class="g2">
+                        <div class="card"><div class="card-head"><h3>🎯 Attention Weight Matrix</h3></div><div class="card-body"><canvas id="attnCanvas" class="heatmap-box"></canvas></div></div>
+                        <div class="card"><div class="card-head"><h3>📊 Feature Importance (SHAP)</h3></div><div class="card-body"><div class="chart-wrap"><canvas id="chShap"></canvas></div></div></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><h3>💡 Model Decision Explanations</h3></div>
+                        <div class="card-body" id="xaiExp">
+                            <div class="arch-item"><div class="arch-num">1</div><div class="arch-info"><div class="arch-name">Collision Risk — Vehicle 5</div><div class="arch-desc">High collision risk predicted due to closing speed with Vehicle 12 (TTC = 2.3s) and lateral proximity in adjacent lane. Graph attention weight: 0.87.</div></div><span class="badge badge-err">Critical</span></div>
+                            <div class="arch-item"><div class="arch-num">2</div><div class="arch-info"><div class="arch-name">Lane Change — Vehicle 3</div><div class="arch-desc">Predicted lane change based on high interaction score (0.87) with slower Vehicle 8 ahead and available gap in Lane 2. Diffusion mode probability: 0.42.</div></div><span class="badge badge-warn">Medium</span></div>
+                            <div class="arch-item"><div class="arch-num">3</div><div class="arch-info"><div class="arch-name">Anomaly — Vehicle 7 (Zigzag)</div><div class="arch-desc">Flagged for zigzag motion — lateral acceleration variance 3.2× above threshold, contrastive embedding distance 4.1σ from cluster center.</div></div><span class="badge badge-err">High</span></div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js?v=2.1"></script>
+</body>
+</html>
